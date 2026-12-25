@@ -170,17 +170,24 @@ document.addEventListener('DOMContentLoaded', async () => {
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     state.deferredPrompt = e;
-    const btn = document.getElementById('installAppBtn');
-    if (btn) btn.classList.remove('d-none');
+    document.getElementById('triggerNativeInstallBtn')?.classList.remove('d-none');
   });
 
-  document.getElementById('installAppBtn')?.addEventListener('click', async () => {
-    if (!state.deferredPrompt) return;
-    state.deferredPrompt.prompt();
-    await state.deferredPrompt.userChoice;
-    state.deferredPrompt = null;
-    document.getElementById('installAppBtn')?.classList.add('d-none');
-  });
+  async function handleInstallClick() {
+    if (state.deferredPrompt) {
+      state.deferredPrompt.prompt();
+      await state.deferredPrompt.userChoice;
+      state.deferredPrompt = null;
+      document.getElementById('triggerNativeInstallBtn')?.classList.add('d-none');
+      bootstrap.Modal.getInstance(document.getElementById('installModal'))?.hide();
+    } else {
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('installModal')).show();
+    }
+  }
+
+  document.getElementById('installAppBtn')?.addEventListener('click', handleInstallClick);
+  document.getElementById('installAppNavBtn')?.addEventListener('click', handleInstallClick);
+  document.getElementById('triggerNativeInstallBtn')?.addEventListener('click', handleInstallClick);
 
   document.getElementById('brandLink')?.addEventListener('click', (e) => {
     e.preventDefault();
@@ -272,6 +279,50 @@ function renderNavbar() {
   });
 
   document.getElementById('logoutBtn')?.addEventListener('click', logout);
+  renderMobileTabs();
+}
+
+function renderMobileTabs() {
+  const bar = document.getElementById('mobileTabBar');
+  if (!bar) return;
+
+  if (!state.user) {
+    bar.innerHTML = `
+      <button type="button" class="mobile-tab-btn ${state.currentView === 'home' ? 'active' : ''}" data-mnav="home">
+        <i class="bi bi-calendar-check"></i><span>Hours</span>
+      </button>
+      <button type="button" class="mobile-tab-btn ${state.currentView === 'book' ? 'active' : ''}" data-mnav="book">
+        <i class="bi bi-plus-circle-fill"></i><span>Book</span>
+      </button>
+      <button type="button" class="mobile-tab-btn ${state.currentView === 'status' ? 'active' : ''}" data-mnav="status">
+        <i class="bi bi-search"></i><span>Status</span>
+      </button>
+      <button type="button" class="mobile-tab-btn ${state.currentView === 'enquiry' ? 'active' : ''}" data-mnav="enquiry">
+        <i class="bi bi-chat-dots"></i><span>Enquire</span>
+      </button>
+      <button type="button" class="mobile-tab-btn ${state.currentView === 'login' ? 'active' : ''}" data-mnav="login">
+        <i class="bi bi-shield-lock"></i><span>Staff</span>
+      </button>
+    `;
+  } else {
+    const isOwner = state.user.role === 'owner' || state.user.role === 'admin' || state.user.is_admin;
+    bar.innerHTML = `
+      <button type="button" class="mobile-tab-btn ${state.currentView === 'home' ? 'active' : ''}" data-mnav="home">
+        <i class="bi bi-globe"></i><span>Public</span>
+      </button>
+      <button type="button" class="mobile-tab-btn ${state.currentView === (isOwner ? 'owner' : 'manager') ? 'active' : ''}" data-mnav="${isOwner ? 'owner' : 'manager'}">
+        <i class="bi bi-${isOwner ? 'graph-up-arrow' : 'clipboard-check'}"></i><span>${isOwner ? 'Owner' : 'Manager'}</span>
+      </button>
+      <button type="button" class="mobile-tab-btn" id="mobileLogoutBtn">
+        <i class="bi bi-box-arrow-right"></i><span>Logout</span>
+      </button>
+    `;
+  }
+
+  bar.querySelectorAll('[data-mnav]').forEach((btn) => {
+    btn.addEventListener('click', () => navigate(btn.getAttribute('data-mnav')));
+  });
+  document.getElementById('mobileLogoutBtn')?.addEventListener('click', logout);
 }
 
 function logout() {
