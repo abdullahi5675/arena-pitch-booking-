@@ -1,0 +1,365 @@
+:root {
+  --dark-green: #0b3d2e;
+  --dark-green-deep: #07291f;
+  --mid-green: #15803d;
+  --light-green: #22c55e;
+  --soft-green: #ecfdf5;
+  --soft-green-border: #bbf7d0;
+  --mint-badge: #dcfce7;
+  --white: #ffffff;
+  --surface: #f7fcf9;
+  --text-main: #0f2920;
+  --text-muted: #4b655b;
+  --border-subtle: #d8ebe0;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--white);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar */
+.app-navbar {
+  background-color: var(--dark-green);
+  border-bottom: 3px solid var(--light-green);
+  padding: 0.75rem 0;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--light-green);
+  color: var(--dark-green-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.brand-pill {
+  background-color: rgba(134, 239, 172, 0.2);
+  color: #bbf7d0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+}
+
+.app-navbar .nav-link {
+  color: #e6f6ec;
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+}
+
+/* Buttons */
+.btn-primary-green {
+  background-color: var(--mid-green);
+  border: 1px solid var(--mid-green);
+  color: var(--white);
+}
+
+.btn-primary-green:hover,
+.btn-primary-green:focus {
+  background-color: var(--dark-green);
+  border-color: var(--dark-green);
+  color: var(--white);
+}
+
+.btn-light-green {
+  background-color: var(--light-green);
+  border: 1px solid var(--light-green);
+  color: var(--dark-green-deep);
+  font-weight: 700;
+}
+
+.btn-light-green:hover,
+.btn-light-green:focus {
+  background-color: #16a34a;
+  border-color: #16a34a;
+  color: var(--white);
+}
+
+.btn-outline-green {
+  background-color: var(--white);
+  border: 1.5px solid var(--mid-green);
+  color: var(--dark-green);
+  font-weight: 600;
+}
+
+.btn-outline-green:hover {
+  background-color: var(--soft-green);
+  color: var(--dark-green);
+}
+
+.btn-whatsapp {
+  background-color: #16a34a;
+  border: 1px solid #15803d;
+  color: var(--white);
+  font-weight: 600;
+}
+
+.btn-whatsapp:hover {
+  background-color: #15803d;
+  color: var(--white);
+}
+
+/* Hero */
+.hero-banner {
+  background: linear-gradient(135deg, var(--dark-green) 0%, #14532d 70%, #166534 100%);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 2.75rem 2rem;
+  box-shadow: 0 14px 30px -12px rgba(11, 61, 46, 0.35);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(34, 197, 94, 0.22);
+  border: 1px solid rgba(187, 247, 208, 0.45);
+  color: #dcfce7;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Cards & Surfaces */
+.surface-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 16px -8px rgba(11, 61, 46, 0.12);
+}
+
+.bg-soft-green {
+  background-color: var(--soft-green);
+  border: 1px solid var(--soft-green-border);
+}
+
+.text-dark-green {
+  color: var(--dark-green);
+}
+
+.text-mid-green {
+  color: var(--mid-green);
+}
+
+.modal-header-green {
+  background-color: var(--dark-green);
+  color: var(--white);
+}
+
+/* Time Slots Grid */
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 0.65rem;
+}
+
+.slot-tile {
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.6rem;
+  text-align: center;
+  border: 1.5px solid var(--soft-green-border);
+  background-color: var(--soft-green);
+  color: var(--dark-green);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  cursor: pointer;
+}
+
+.slot-tile:hover:not(.slot-unavailable) {
+  transform: translateY(-2px);
+  border-color: var(--mid-green);
+  box-shadow: 0 6px 14px -6px rgba(21, 128, 61, 0.35);
+}
+
+.slot-tile.slot-selected {
+  background-color: var(--dark-green);
+  border-color: var(--dark-green);
+  color: var(--white);
+}
+
+.slot-tile.slot-selected .slot-state {
+  color: #86efac;
+}
+
+.slot-tile.slot-unavailable {
+  background-color: #f3f6f4;
+  border-color: #d8e0dc;
+  color: #6b7d75;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.slot-time {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.slot-state {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--mid-green);
+}
+
+/* Activity Cards */
+.activity-card {
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--white);
+  padding: 1rem;
+  height: 100%;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.activity-card:hover {
+  border-color: var(--light-green);
+  box-shadow: 0 8px 20px -12px rgba(11, 61, 46, 0.25);
+}
+
+/* KPI Stat Cards */
+.kpi-card {
+  background: var(--white);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--mid-green);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+}
+
+.kpi-card.kpi-dark {
+  background: var(--dark-green);
+  border-color: var(--dark-green);
+  border-top: 4px solid var(--light-green);
+  color: var(--white);
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.kpi-dark .kpi-label {
+  color: #bbf7d0;
+}
+
+.kpi-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-top: 0.25rem;
+}
+
+/* Ticket / QR box */
+.ticket-card {
+  border: 2px dashed var(--mid-green);
+  border-radius: var(--radius-md);
+  background-color: var(--soft-green);
+  padding: 1.25rem;
+}
+
+.qr-box {
+  background: var(--white);
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--soft-green-border);
+  display: inline-block;
+}
+
+.token-chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--dark-green);
+  background: var(--white);
+  border: 1px solid var(--soft-green-border);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+}
+
+/* Tables */
+.table-green thead th {
+  background-color: var(--soft-green);
+  color: var(--dark-green);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 2px solid var(--soft-green-border);
+  white-space: nowrap;
+}
+
+.table-green td {
+  vertical-align: middle;
+  font-size: 0.88rem;
+}
+
+/* Pills / Tabs */
+.nav-pills .nav-link {
+  color: var(--dark-green);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+.nav-pills .nav-link.active {
+  background-color: var(--dark-green);
+  color: var(--white);
+}
+
+/* Footer */
+.app-footer {
+  background-color: var(--dark-green-deep);
+  color: #bbf7d0;
+}
+
+code {
+  color: var(--dark-green);
+  background-color: var(--soft-green);
+  padding: 0.12rem 0.38rem;
+  border-radius: 5px;
+  border: 1px solid var(--soft-green-border);
+  font-weight: 600;
+}
+
+/* Mobile refinements */
+@media (max-width: 576px) {
+  .hero-banner {
+    padding: 1.75rem 1.25rem;
+  }
+  .slots-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .kpi-value {
+    font-size: 1.35rem;
+  }
+}
